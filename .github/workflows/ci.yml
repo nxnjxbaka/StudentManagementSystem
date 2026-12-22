@@ -32,22 +32,17 @@ jobs:
       - name: Run Automated Tests
         run: pytest -v
 
-  deploy:
+    deploy:
     name: Deploy to AWS EC2
     needs: test
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
 
     steps:
-      - name: Deploy Application
-        uses: appleboy/ssh-action@v1.2.0
-        with:
-          host: ${{ secrets.EC2_HOST }}
-          username: ${{ secrets.EC2_USER }}
-          key: ${{ secrets.EC2_SSH_KEY }}
-          script: |
-            cd /home/ubuntu/StudentManagementSystem
-            git pull origin main
-            source venv/bin/activate
-            pip install -r requirements.txt
+      - name: Update application
+        run: |
+          cd /home/ubuntu/StudentManagementSystem
+          git pull --ff-only origin main
+          /home/ubuntu/StudentManagementSystem/venv/bin/pip install -r requirements.txt
+          sudo systemctl restart student-management
             sudo systemctl restart student-management
