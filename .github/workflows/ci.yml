@@ -32,7 +32,7 @@ jobs:
       - name: Run Automated Tests
         run: pytest -v
 
-    deploy:
+  deploy:
     name: Deploy to AWS EC2
     needs: test
     if: github.event_name == 'push' && github.ref == 'refs/heads/main'
@@ -45,4 +45,3 @@ jobs:
           git pull --ff-only origin main
           /home/ubuntu/StudentManagementSystem/venv/bin/pip install -r requirements.txt
           sudo systemctl restart student-management
-            sudo systemctl restart student-management
